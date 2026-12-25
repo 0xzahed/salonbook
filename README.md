@@ -1,31 +1,60 @@
-# SalonBook — no more khata bookings
+# SalonBook
 
-Salon/spa booking dashboard: services, staff, slot booking with
-double-booking guard, statuses and revenue. Built to demo to real salons.
+A booking dashboard for salons and spas that replaces the paper notebook. It will not let two customers book the same staff member at the same time.
 
-## Run it
+## Features
+
+- Services with duration and price, and staff with roles
+- Double-booking guard: an overlapping slot for the same staff member is rejected
+- Booking statuses: booked, done and cancelled
+- Today's schedule and monthly revenue
+
+## Getting started
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/0xzahed/salonbook.git
+cd salonbook
 npm install
-cp .env.example .env   # optional — MongoDB persistence
-npm run dev            # http://localhost:3000
+npm run dev
 ```
 
-Without `MONGODB_URI` data lives in `.data/` (gitignored file store —
-pages and API routes may run in isolated module graphs).
+Open http://localhost:3000 and use the demo data button to fill the dashboard.
 
-## Features (built feature-by-feature)
+## Configuration
 
-- **F1** — services + staff models, shared file store, CRUD APIs
-- **F2** — booking engine: same staff + same date + overlapping window = rejected
-- **F3** — booked/done/cancelled statuses + today's schedule + monthly revenue
-- **F4** — dashboard UI + one-click demo seed
-- **F5** — verified build + live tests (overlap rejected, free slot booked)
+Everything is optional. To change a setting, create a `.env.local` file in the project root:
 
-## Notes
+```bash
+MONGODB_URI=mongodb://localhost:27017/salonbook
+```
 
-- `cacheComponents: false` + `dynamic = "force-dynamic"` so every number is live.
+Without `MONGODB_URI` the app saves to a local file in `.data/`, which is git-ignored.
 
-## Stack
+## API
 
-Next.js 16 · React 19 · TypeScript · Tailwind v4 · Mongoose (optional)
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/services` | GET, POST, DELETE | Manage services |
+| `/api/staff` | GET, POST, DELETE | Manage staff |
+| `/api/bookings` | GET, POST, DELETE | Manage bookings, with optional `date` |
+| `/api/bookings/status` | PATCH | Change a booking status |
+| `/api/today` | GET | Today's schedule, counts and monthly revenue |
+| `/api/seed` | POST | Add demo data |
+
+## Project structure
+
+```text
+app/       dashboard page and API routes
+lib/       business rules, storage and database connection
+models/    Mongoose schemas
+```
+
+## Good to know
+
+- There is no login yet. Add authentication before putting real customer data in it or hosting it publicly.
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Mongoose.
